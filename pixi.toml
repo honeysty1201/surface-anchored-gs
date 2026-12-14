@@ -1,0 +1,48 @@
+[workspace]
+name = "surface-anchored-gs"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["linux-aarch64"]
+
+[system-requirements]
+cuda = "12.6"
+
+[dependencies]
+python = "3.10.*"
+pip = "*"
+setuptools = "<81"
+wheel = "*"
+c-compiler = "*"
+cxx-compiler = "*"
+gcc_linux-aarch64 = "13.*"
+gxx_linux-aarch64 = "13.*"
+cuda-version = "12.6.*"
+cuda-nvcc = "12.6.*"
+libcublas-dev = "12.*"
+libcusparse-dev = "12.5.*"
+libcusolver-dev = "11.7.*"
+pytorch = { version = "2.6.*", build = "cuda126*" }
+torchvision = { version = "0.21.*", build = "cuda126*" }
+numpy = "1.26.*"
+plyfile = "0.8.*"
+tensorboard = "*"
+tqdm = "*"
+numba = "*"
+opencv = "*"
+trimesh = "*"
+scipy = "*"
+scikit-image = "*"
+pycuda = "*"
+iopath = "*"
+openai = "*"
+transformers = ">=4.44,<5"
+
+[pypi-dependencies]
+ninja = "==1.13.0"
+open-clip-torch = "==3.3.0"
+
+[activation]
+scripts = ["scripts/activate.sh"]
+
+[tasks]
+install-extensions = "bash scripts/install_extensions.sh"
